@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="OxiqAI Voice Studio — Live speaker-attributed transcription web app.">
+  <title>OxiqAI Voice Studio — Live Speech-to-Text</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ═══════════════════════════════════════════════════════════
+       OxiqAI Voice Studio — Premium Glassmorphic Stylesheet
+       ═══════════════════════════════════════════════════════════ */
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 50% 50%, #151e33 0%, #090d16 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    .lobby-container {
+      width: 100%;
+      max-width: 440px;
+      padding: 24px;
+    }
+
+    .lobby-card {
+      padding: 40px 32px;
+      text-align: center;
+    }
+
+    .logo-badge {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 20px;
+      box-shadow: 0 0 25px rgba(14, 165, 233, 0.45);
+    }
+
+    .lobby-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .lobby-subtitle {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 32px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .form-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .form-input {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 12px 16px;
+      color: #fff;
+      font-size: 14px;
+      font-family: inherit;
+      transition: all 0.25s ease;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #0ea5e9;
+      box-shadow: 0 0 12px rgba(14, 165, 233, 0.15);
+      background: rgba(15, 23, 42, 0.6);
+    }
+
+    .glass-card {
+      background: rgba(30, 41, 59, 0.35);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 10px;
+      padding: 12px 24px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease-in-out;
+      border: none;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.35);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.1);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.25);
+    }
+
+    .btn-danger:hover {
+      background: #ef4444;
+      color: #fff;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-glow {
+      position: relative;
+    }
+
+    .btn-glow::after {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: inherit;
+      border-radius: inherit;
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .btn-glow:hover::after {
+      opacity: 0.5;
+      filter: blur(10px);
+    }
+
+    .studio-container {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      gap: 20px;
+    }
+
+    .studio-header {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      flex-shrink: 0;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .studio-logo {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #fff;
+    }
+
+    .header-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .room-badge {
+      font-size: 11px;
+      color: #38bdf8;
+      font-weight: 600;
+      background: rgba(14, 165, 233, 0.12);
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid rgba(14, 165, 233, 0.2);
+    }
+
+    .header-status {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #64748b;
+      border-radius: 50%;
+      display: inline-block;
+      transition: all 0.3s;
+    }
+
+    .status-indicator.recording .status-dot {
+      background: #10b981;
+      box-shadow: 0 0 10px #10b981;
+      animation: pulse 1.5s infinite;
+    }
+
+    .status-text {
+      font-size: 12px;
+      font-weight: 500;
+      color: #94a3b8;
+    }
+
+    .user-badge {
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      color: #818cf8;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+
+    .studio-workspace {
+      display: flex;
+      flex: 1;
+      gap: 20px;
+      min-height: 0;
+    }
+
+    .speakers-panel {
+      width: 280px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .panel-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 16px;
+      flex-shrink: 0;
+    }
+
+    .speakers-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .speaker-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      transition: all 0.2s;
+    }
+
+    .speaker-card:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .speaker-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .speaker-avatar {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .speaker-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .speaker-indicator {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+    }
+
+    .speaker-card.active-speaker {
+      border-color: rgba(14, 165, 233, 0.4);
+      box-shadow: 0 0 15px rgba(14, 165, 233, 0.1);
+    }
+
+    .speaker-card.active-speaker .speaker-indicator {
+      color: #38bdf8;
+      animation: pulseMic 1.2s infinite;
+    }
+
+    .transcript-panel {
+      flex: 1;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-shrink: 0;
+    }
+
+    .live-tag {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid rgba(239, 68, 68, 0.25);
+    }
+
+    .transcript-stream {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 0;
+    }
+
+    .transcript-bubble {
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 12px;
+      border-left: 4px solid #38bdf8;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      border-right: 1px solid rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .bubble-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      margin-bottom: 6px;
+    }
+
+    .bubble-speaker {
+      color: #60a5fa;
+      font-weight: 700;
+    }
+
+    .bubble-time {
+      color: #64748b;
+    }
+
+    .bubble-text {
+      font-size: 14px;
+      color: #f1f5f9;
+      line-height: 1.5;
+    }
+
+    .empty-state {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: #64748b;
+      font-size: 13px;
+      text-align: center;
+      font-style: italic;
+      padding: 40px;
+    }
+
+    .studio-controls {
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      flex-shrink: 0;
+    }
+
+    .controls-left, .controls-right {
+      width: 25%;
+    }
+
+    .controls-right {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-transcribe {
+      background: #334155;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      padding: 14px 28px;
+      font-size: 15px;
+      border-radius: 14px;
+    }
+
+    .btn-transcribe.active {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.45);
+    }
+
+    .btn-transcribe.active:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(16, 185, 129, 0.55);
+    }
+
+    .mic-icon-wrapper {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.2); opacity: 0.6; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes pulseMic {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.4); }
+      70% { transform: scale(1.05); box-shadow: 0 0 0 6px rgba(14, 165, 233, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(14, 165, 233, 0); }
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════ LOBBY SCREEN ═══════════════ -->
+  <div class="lobby-container" id="lobby-screen">
+    <div class="lobby-card glass-card">
+      <div class="logo-badge">O</div>
+      <h1 class="lobby-title">OxiqAI <span class="gradient-text">Voice Studio</span></h1>
+      <p class="lobby-subtitle">Live Speaker-Attributed Speech-to-Text Portal</p>
+      
+      <div class="form-group">
+        <label for="display-name" class="form-label">Display Name</label>
+        <input type="text" id="display-name" class="form-input" placeholder="e.g. Renuka Sarvade" autocomplete="off">
+      </div>
+
+      <div class="form-group">
+        <label for="room-code" class="form-label">Room Code</label>
+        <input type="text" id="room-code" class="form-input" placeholder="e.g. design-sync" autocomplete="off">
+      </div>
+
+      <button class="btn btn-primary btn-block btn-glow" id="btn-join-room">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M13.8 12H3"/>
+        </svg>
+        Enter Speech Studio
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ MAIN STUDIO SCREEN ═══════════════ -->
+  <div class="studio-container" id="studio-screen" style="display: none;">
+    <header class="studio-header glass-card">
+      <div class="header-brand">
+        <div class="studio-logo">O</div>
+        <div>
+          <h2 class="header-title">OxiqAI Voice Studio</h2>
+          <span class="room-badge" id="active-room-badge">Room: —</span>
+        </div>
+      </div>
+      <div class="header-status">
+        <div class="status-indicator">
+          <span class="status-dot"></span>
+          <span class="status-text" id="transcription-status-label">Mic Standby</span>
+        </div>
+        <div class="user-badge" id="user-badge-name">—</div>
+      </div>
+    </header>
+
+    <main class="studio-workspace">
+      <section class="speakers-panel glass-card">
+        <h3 class="panel-title">Active Speakers</h3>
+        <div class="speakers-list" id="speakers-list-container">
+          <div class="empty-state">Waiting for speakers...</div>
+        </div>
+      </section>
+
+      <section class="transcript-panel glass-card">
+        <div class="panel-header">
+          <h3 class="panel-title">Live Transcript Stream</h3>
+          <span class="live-tag">● LIVE</span>
+        </div>
+        <div class="transcript-stream" id="transcript-stream-container">
+          <div class="empty-state">Click "Start Transcribing" and speak into your mic...</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="studio-controls glass-card">
+      <div class="controls-left">
+        <button class="btn btn-secondary" id="btn-copy-invite">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          Copy Invite URL
+        </button>
+      </div>
+
+      <div class="controls-center">
+        <button class="btn btn-transcribe btn-glow" id="btn-toggle-mic">
+          <div class="mic-icon-wrapper">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="mic-svg">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/>
+            </svg>
+          </div>
+          <span id="btn-mic-text">Start Transcribing</span>
+        </button>
+      </div>
+
+      <div class="controls-right">
+        <button class="btn btn-danger" id="btn-leave-studio">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
+          </svg>
+          Leave Studio
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  
+  <script type="module">
+    /* ═══════════════════════════════════════════════════════════
+       OxiqAI Voice Studio — Application Controller (Embedded)
+       ═══════════════════════════════════════════════════════════ */
+
+    const SUPABASE_URL = 'https://cbbkquksmgkfvezqspul.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_LUQNefdS-HV_TNSam2TNkg_nyd48iJ6';
+
+    let supabase = null;
+    if (window.supabase) {
+      supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    }
+
+    let displayName = '';
+    let roomCode = '';
+    let isTranscribing = false;
+    let recognition = null;
+    let localTranscripts = [];
+    let speakingTimer = null;
+    let activeSpeakerName = '';
+
+    function formatTime() {
+      const now = new Date();
+      return now.toLocaleTimeString('en-US', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      });
+    }
+
+    function escapeHTML(str) {
+      const div = document.createElement('div');
+      div.textContent = str || '';
+      return div.innerHTML;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const btnJoin = document.getElementById('btn-join-room');
+      const btnToggleMic = document.getElementById('btn-toggle-mic');
+      const btnLeave = document.getElementById('btn-leave-studio');
+      const btnCopy = document.getElementById('btn-copy-invite');
+
+      if (btnJoin) btnJoin.addEventListener('click', joinSpeechStudio);
+      if (btnToggleMic) btnToggleMic.addEventListener('click', toggleTranscription);
+      if (btnLeave) btnLeave.addEventListener('click', leaveStudio);
+      if (btnCopy) btnCopy.addEventListener('click', copyInviteLink);
+
+      // Auto-fill room code from URL parameters if present
+      const params = new URLSearchParams(window.location.search);
+      const roomParam = params.get('room');
+      if (roomParam) {
+        const roomInput = document.getElementById('room-code');
+        if (roomInput) roomInput.value = roomParam;
+      }
+    });
+
+    async function joinSpeechStudio() {
+      const nameInput = document.getElementById('display-name');
+      const roomInput = document.getElementById('room-code');
+
+      displayName = nameInput.value.trim();
+      roomCode = roomInput.value.trim().toLowerCase();
+
+      if (!displayName) {
+        nameInput.style.borderColor = '#ef4444';
+        nameInput.focus();
+        setTimeout(() => nameInput.style.borderColor = '', 1500);
+        return;
+      }
+
+      if (!roomCode) {
+        roomInput.style.borderColor = '#ef4444';
+        roomInput.focus();
+        setTimeout(() => roomInput.style.borderColor = '', 1500);
+        return;
+      }
+
+      document.getElementById('lobby-screen').style.display = 'none';
+      document.getElementById('studio-screen').style.display = 'flex';
+
+      document.getElementById('active-room-badge').textContent = `Room: ${roomCode}`;
+      document.getElementById('user-badge-name').textContent = displayName;
+
+      await loadInitialTranscripts();
+      setInterval(syncTranscripts, 750);
+    }
+
+    async function loadInitialTranscripts() {
+      if (!supabase) return;
+      try {
+        const { data, error } = await supabase
+          .from('meeting_transcripts_live')
+          .select('*')
+          .eq('room_id', roomCode)
+          .order('created_at', { ascending: true });
+
+        if (error) throw error;
+
+        if (data) {
+          localTranscripts = data;
+          renderTranscripts();
+          updateSpeakersList();
+        }
+      } catch (err) {
+        console.error('Failed to load initial transcripts:', err);
+      }
+    }
+
+    async function syncTranscripts() {
+      if (!supabase || !roomCode) return;
+      try {
+        const { data, error } = await supabase
+          .from('meeting_transcripts_live')
+          .select('*')
+          .eq('room_id', roomCode)
+          .order('created_at', { ascending: true });
+
+        if (error) throw error;
+
+        if (data && JSON.stringify(data) !== JSON.stringify(localTranscripts)) {
+          localTranscripts = data;
+          renderTranscripts();
+          updateSpeakersList();
+        }
+      } catch (err) {
+        console.error('Failed to sync transcripts:', err);
+      }
+    }
+
+    function renderTranscripts() {
+      const container = document.getElementById('transcript-stream-container');
+      if (!container) return;
+
+      const wasAtBottom = container.scrollHeight - container.scrollTop - container.clientHeight < 60;
+      container.innerHTML = '';
+
+      if (localTranscripts.length === 0) {
+        container.innerHTML = `<div class="empty-state">No spoken records yet. Click "Start Transcribing" to speak...</div>`;
+        return;
+      }
+
+      localTranscripts.forEach(item => {
+        const bubble = document.createElement('div');
+        bubble.className = 'transcript-bubble';
+
+        const speakerColors = ['#60a5fa', '#34d399', '#f472b6', '#fbbf24', '#a78bfa', '#2dd4bf'];
+        const speakerHash = Math.abs(item.speaker.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0));
+        const textColor = speakerColors[speakerHash % speakerColors.length];
+
+        bubble.innerHTML = `
+          <div class="bubble-meta">
+            <span class="bubble-speaker" style="color: ${textColor}">${escapeHTML(item.speaker)}</span>
+            <span class="bubble-time">${escapeHTML(item.timestamp)}</span>
+          </div>
+          <div class="bubble-text">${escapeHTML(item.text)}</div>
+        `;
+        container.appendChild(bubble);
+      });
+
+      if (wasAtBottom) {
+        container.scrollTop = container.scrollHeight;
+      }
+    }
+
+    function updateSpeakersList() {
+      const container = document.getElementById('speakers-list-container');
+      if (!container) return;
+
+      const speakers = new Set();
+      speakers.add(displayName);
+      localTranscripts.forEach(item => {
+        if (item.speaker) speakers.add(item.speaker);
+      });
+
+      container.innerHTML = '';
+
+      speakers.forEach(name => {
+        const card = document.createElement('div');
+        card.className = 'speaker-card';
+        if (name === activeSpeakerName) {
+          card.classList.add('active-speaker');
+        }
+
+        const initials = name.substring(0, 2).toUpperCase();
+
+        card.innerHTML = `
+          <div class="speaker-info">
+            <div class="speaker-avatar">${escapeHTML(initials)}</div>
+            <span class="speaker-name">${escapeHTML(name)}</span>
+          </div>
+          <div class="speaker-indicator">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/>
+            </svg>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function toggleTranscription() {
+      const btn = document.getElementById('btn-toggle-mic');
+      const btnText = document.getElementById('btn-mic-text');
+      const statusIndicator = document.querySelector('.status-indicator');
+      const statusText = document.getElementById('transcription-status-label');
+
+      if (isTranscribing) {
+        isTranscribing = false;
+        if (btn) btn.classList.remove('active');
+        if (btnText) btnText.textContent = 'Start Transcribing';
+        if (statusIndicator) statusIndicator.classList.remove('recording');
+        if (statusText) statusText.textContent = 'Mic Standby';
+
+        if (recognition) {
+          recognition.stop();
+          recognition = null;
+        }
+      } else {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognition) {
+          alert('Your browser does not support Speech Recognition. Please use Google Chrome.');
+          return;
+        }
+
+        isTranscribing = true;
+        if (btn) btn.classList.add('active');
+        if (btnText) btnText.textContent = 'Stop Transcribing';
+        if (statusIndicator) statusIndicator.classList.add('recording');
+        if (statusText) statusText.textContent = 'Listening...';
+
+        navigator.mediaDevices.getUserMedia({ audio: true }).then(() => {
+          recognition = new SpeechRecognition();
+          recognition.continuous = true;
+          recognition.interimResults = true;
+          recognition.lang = 'en-IN';
+
+          recognition.onresult = async (event) => {
+            let interimText = '';
+            for (let i = event.resultIndex; i < event.results.length; i++) {
+              const chunk = event.results[i][0].transcript;
+              if (event.results[i].isFinal) {
+                const finalSpeech = chunk.trim();
+                if (!finalSpeech) continue;
+
+                const timeLabel = formatTime();
+
+                const interimEl = document.getElementById('interim-transcription-bubble');
+                if (interimEl) interimEl.remove();
+
+                try {
+                  if (supabase) {
+                    await supabase.from('meeting_transcripts_live').insert({
+                      room_id: roomCode,
+                      speaker: displayName,
+                      text: finalSpeech,
+                      timestamp: timeLabel
+                    });
+                  }
+                } catch (err) {
+                  console.error('Error writing speech segment:', err);
+                }
+
+                await syncTranscripts();
+
+              } else {
+                interimText += chunk;
+              }
+            }
+
+            if (interimText.trim()) {
+              triggerSpeakingState(displayName);
+              renderInterimBubble(displayName, interimText);
+            }
+          };
+
+          recognition.onend = () => {
+            if (isTranscribing) {
+              console.log('[OxiqAI Voice] Restarting transcription loop...');
+              setTimeout(() => {
+                try {
+                  if (isTranscribing && recognition) {
+                    recognition.start();
+                  }
+                } catch (err) {
+                  console.warn('[OxiqAI Voice] Restart blocked/retrying:', err);
+                }
+              }, 400); // 400ms delay prevents browser blocking rapid programmatic restarts
+            }
+          };
+
+          recognition.onerror = (event) => {
+            console.error('[Transcription Error]', event.error);
+            if (event.error === 'no-speech') {
+              // Silence timeout from Chrome/Safari; normal, let onend restart it.
+              return;
+            }
+            statusText.textContent = `Error: ${event.error}`;
+          };
+
+          recognition.start();
+        }).catch(err => {
+          console.error('[OxiqAI Voice] Microphone access was denied:', err);
+          alert('Microphone access denied. Please click the mic icon in your browser address bar to allow it.');
+          isTranscribing = false;
+          if (btn) btn.classList.remove('active');
+          if (btnText) btnText.textContent = 'Start Transcribing';
+          if (statusIndicator) statusIndicator.classList.remove('recording');
+          if (statusText) statusText.textContent = 'Mic Standby';
+        });
+      }
+    }
+
+    function triggerSpeakingState(speakerName) {
+      activeSpeakerName = speakerName;
+      updateSpeakersList();
+
+      if (speakingTimer) clearTimeout(speakingTimer);
+      speakingTimer = setTimeout(() => {
+        activeSpeakerName = '';
+        updateSpeakersList();
+        const interimEl = document.getElementById('interim-transcription-bubble');
+        if (interimEl) interimEl.remove();
+      }, 4000);
+    }
+
+    function renderInterimBubble(speaker, text) {
+      const container = document.getElementById('transcript-stream-container');
+      if (!container) return;
+
+      let interimEl = document.getElementById('interim-transcription-bubble');
+      if (!interimEl) {
+        interimEl = document.createElement('div');
+        interimEl.id = 'interim-transcription-bubble';
+        interimEl.className = 'transcript-bubble';
+        interimEl.style.cssText = 'border-left-color: #a78bfa; font-style: italic; background: rgba(255,255,255,0.01);';
+        container.appendChild(interimEl);
+      }
+
+      interimEl.innerHTML = `
+        <div class="bubble-meta">
+          <span class="bubble-speaker" style="color: #c084fc;">${escapeHTML(speaker)} (Speaking...)</span>
+          <span class="bubble-time">Live</span>
+        </div>
+        <div class="bubble-text" style="color: #e2e8f0;">${escapeHTML(text)}</div>
+      `;
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function copyInviteLink() {
+      const inviteUrl = `${window.location.origin}${window.location.pathname}?room=${roomCode}`;
+      navigator.clipboard.writeText(inviteUrl).then(() => {
+        const btn = document.getElementById('btn-copy-invite');
+        if (btn) {
+          const origHtml = btn.innerHTML;
+          btn.innerHTML = '✔️ Invite Link Copied!';
+          btn.style.background = '#10b981';
+          btn.style.color = '#fff';
+          setTimeout(() => {
+            btn.innerHTML = origHtml;
+            btn.style.background = '';
+            btn.style.color = '';
+          }, 2000);
+        }
+      });
+    }
+
+    function leaveStudio() {
+      if (confirm('Are you sure you want to leave the Speech Studio?')) {
+        window.location.reload();
+      }
+    }
+  </script>
+</body>
+</html>
